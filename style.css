@@ -1,0 +1,445 @@
+/* =========================
+   基本設定
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0b1120;
+    color: #ffffff;
+    font-family: "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =========================
+   ヘッダー
+========================= */
+
+.header {
+    width: 100%;
+    height: 80px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(11, 17, 32, 0.95);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #3b82f6;
+}
+
+.nav {
+    display: flex;
+    gap: 35px;
+}
+
+.nav a {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #aab4c5;
+    transition: 0.3s;
+}
+
+.nav a:hover {
+    color: #3b82f6;
+}
+
+/* =========================
+   メインビジュアル
+========================= */
+
+.hero {
+    min-height: 100vh;
+    padding: 150px 8% 80px;
+    display: flex;
+    align-items: center;
+    position: relative;
+
+    background-image: url("images/hero-pc.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-label {
+    color: #60a5fa;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 9vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -4px;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: #3b82f6;
+    font-size: clamp(20px, 9vw, 35px);
+}
+
+
+
+.hero-description {
+    margin-top: 30px;
+    color: #aab4c5;
+    font-size: 15px;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 45px;
+    padding: 15px 25px;
+    border: 1px solid #3b82f6;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    background: #2563eb;
+}
+
+.hero-button span {
+    font-size: 18px;
+}
+
+.hero-number {
+    position: absolute;
+    right: 8%;
+    bottom: 50px;
+    color: #64748b;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* =========================
+   各セクション
+========================= */
+
+.section {
+    padding: 120px 12%;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.section-label {
+    color: #3b82f6;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.section h2 {
+    font-size: 42px;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+.section>p:last-child {
+    color: #aab4c5;
+}
+
+/* =========================
+   フッター
+========================= */
+
+footer {
+    padding: 30px 8%;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: #64748b;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   スマートフォン対応
+========================= */
+
+@media (max-width: 768px) {
+
+    .header {
+        height: auto;
+        padding: 20px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav a {
+        font-size: 10px;
+    }
+
+    .hero {
+        padding: 180px 7% 80px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .section {
+        padding: 85px 7%;
+    }
+
+    .section h2 {
+        font-size: 32px;
+    }
+}
+
+/* =========================
+   アニメーション
+========================= */
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* スクロール時のヘッダー */
+
+.header {
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header.scrolled {
+    position: fixed;
+    background: rgba(11, 17, 32, 0.97);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================
+   SKILLS
+========================= */
+
+.skills-section {
+    background: #0f172a;
+}
+
+.skills-description {
+    color: #aab4c5;
+    margin-bottom: 45px;
+    font-size: 14px;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.skill-card {
+    padding: 30px;
+    background: #111c31;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    border-color: #3b82f6;
+    transform: translateY(-5px);
+}
+
+.skill-card h3 {
+    color: #60a5fa;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skill-list span {
+    padding: 9px 18px;
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    color: #e2e8f0;
+    font-size: 13px;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 768px) {
+
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-card {
+        padding: 25px;
+    }
+}
+
+
+/* =========================
+   WORKS
+========================= */
+
+.works-section {
+    background: #0b1120;
+}
+
+.works-description {
+    color: #aab4c5;
+    margin-bottom: 45px;
+    font-size: 14px;
+}
+
+.works-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.work-card {
+    background: #111c31;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.work-card:hover {
+    transform: translateY(-5px);
+    border-color: #3b82f6;
+}
+
+.work-image {
+    height: 220px;
+    background:
+        linear-gradient(135deg,
+            #172554,
+            #1e40af,
+            #0f172a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.work-image span {
+    font-size: 60px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.15);
+}
+
+.work-content {
+    padding: 25px;
+}
+
+.work-category {
+    color: #60a5fa;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.work-content h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.work-content>p:not(.work-category) {
+    color: #aab4c5;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.work-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.work-tech span {
+    background: #1e293b;
+    color: #93c5fd;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.work-content a {
+    color: #60a5fa;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.work-content a:hover {
+    color: #ffffff;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 768px) {
+    .works-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.work-image .project-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.work-card {
+    overflow: hidden;
+}
